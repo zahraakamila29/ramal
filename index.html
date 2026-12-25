@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dukun Kurang Sajen</title>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; justify-content:center; padding:16px; overflow-x:hidden;
+    color:#fff; font-family:Nunito,sans-serif;
+    background:radial-gradient(circle at 50% 15%,#6a1fb0 0,#2a0b59 40%,#0d0428 100%) fixed; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#ffd23f 1px,transparent 2px);
+    background-size:90px 110px,57px 73px; background-position:0 0,30px 40px; animation:kelip 3s ease-in-out infinite alternate; }
+  main { position:relative; width:100%; max-width:860px; text-align:center; }
+  h1 { font-family:Chango,cursive; font-size:2rem; color:#ffd23f; margin:12px 0;
+    text-shadow:0 4px 0 #c2186b,0 0 24px #ff4f9a; animation:ayun 3s ease-in-out infinite; }
+  input,select,button { width:100%; padding:14px; margin:5px 0; border-radius:40px; font:900 1rem Nunito,sans-serif; }
+  input,select { background:#1c0942; color:#fff; border:2px solid #9d6bff; }
+  input::placeholder { color:#cbb6ff; }
+  button { border:0; cursor:pointer; color:#2a0b59; background:linear-gradient(90deg,#ffd23f,#ff4f9a,#5ef2ff,#ffd23f);
+    background-size:300%; animation:geser 3s linear infinite; box-shadow:0 0 22px #ff4f9a; }
+  button:active { transform:scale(.96); }
+  button:disabled { opacity:.6; }
+  #kartu { margin-top:18px; padding:22px; min-height:270px; border-radius:28px; border:3px solid #9d6bff;
+    background:linear-gradient(160deg,#3b1578cc,#150636ee); box-shadow:0 0 35px #7b3fe4; }
+  #emoji { width:130px; height:130px; margin:0 auto 12px; border-radius:50%; font-size:4.3rem; line-height:130px;
+    background:radial-gradient(circle at 30% 25%,#fff,#8ee9ff 18%,#8a45ff 60%,#2a0b59);
+    box-shadow:0 0 40px #8ee9ff; animation:ayun 2.5s ease-in-out infinite; }
+  #hasil { font-family:Chango,cursive; font-size:1.45rem; color:#ffd23f; }
+  #kartu.kocok { animation:guncang .25s linear infinite; }
+  #kartu.muncul { animation:pop .6s ease-out; }
+  #kartu.sultan { border-color:#ffd23f; box-shadow:0 0 30px #ffd23f,0 0 80px #ff4f9a; }
+  .dua { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  h2 { margin:8px 0; color:#ffd23f; font-size:1.2rem; }
+  #kartu2 { margin-top:18px; padding:22px; min-height:270px; border-radius:28px; border:3px solid #ff4f9a;
+    background:linear-gradient(160deg,#3b1578cc,#150636ee); box-shadow:0 0 35px #ff4f9a; }
+  #kartu2.kocok { animation:guncang .25s linear infinite; }
+  #kartu2.muncul { animation:pop .6s ease-out; }
+  #persen { font-family:Chango,cursive; font-size:3.5rem; color:#ffd23f; line-height:130px; }
+  @media (max-width:700px) { .dua { grid-template-columns:1fr; } }
+  small { display:block; opacity:.8; margin-top:12px; }
+  .hujan { position:fixed; top:-50px; font-size:2rem; pointer-events:none; animation:jatuh 2.8s linear forwards; }
+  @keyframes kelip { from{opacity:.15} to{opacity:.7} }
+  @keyframes ayun { 50%{transform:translateY(-8px)} }
+  @keyframes geser { to{background-position:300%} }
+  @keyframes guncang { 25%{transform:translateX(-6px) rotate(-2deg)} 75%{transform:translateX(6px) rotate(2deg)} }
+  @keyframes pop { 0%{transform:scale(.4) rotateY(180deg);opacity:0} 70%{transform:scale(1.07)} }
+  @keyframes jatuh { to{transform:translateY(110vh) rotate(540deg)} }
+  @media (prefers-reduced-motion:reduce) { *,*::before { animation:none !important; } .hujan { display:none; } }
+  /* KHODAM: kuburan berkabut */
+  main:has(option[value="khodam"]:checked) #kartu:not(.sultan) { border-color:#4dffb0; box-shadow:0 0 40px #19c37d;
+    border-radius:140px 140px 24px 24px; background:linear-gradient(#08251f,#0f4a3a 70%,#7dffc855); }
+  main:has(option[value="khodam"]:checked) #kartu::before { content:"🦇 Penampakan 🦇"; display:block; margin:4px 0 14px; color:#4dffb0; font-weight:900; }
+  main:has(option[value="khodam"]:checked) #kartu #emoji { background:radial-gradient(circle,#d5ffe9,#19c37d 48%,transparent 72%); }
+  main:has(option[value="khodam"]:checked) #kartu.muncul #emoji { animation:asap 1.2s ease-out; }
+  /* TAROT: kartu berbingkai emas */
+  main:has(option[value="tarot"]:checked) #kartu { max-width:300px; margin-left:auto; margin-right:auto; border:8px double #ffd23f; border-radius:16px;
+    background:linear-gradient(160deg,#3a0d3f,#120318); }
+  main:has(option[value="tarot"]:checked) #kartu::before { content:"✦ ☾ ✦"; display:block; margin-bottom:12px; color:#ffd23f; }
+  main:has(option[value="tarot"]:checked) #kartu #emoji { width:140px; height:180px; line-height:170px; border-radius:80px 80px 10px 10px;
+    border:4px solid #c9971c; background:#fff3d1; animation:none; }
+  main:has(option[value="tarot"]:checked) #kartu.kocok #emoji { animation:balik .5s linear infinite; }
+  main:has(option[value="tarot"]:checked) #kartu.muncul #emoji { animation:balik .9s ease-out; }
+  /* KARAKTER: polaroid pastel */
+  main:has(option[value="karakter"]:checked) #kartu { border:10px solid #fff; border-bottom-width:34px; border-radius:12px; rotate:-1.5deg;
+    color:#4a2469; background:linear-gradient(160deg,#ffd6ec,#d9ccff,#c9f4ff); }
+  main:has(option[value="karakter"]:checked) #kartu #hasil { color:#b0246f; }
+  main:has(option[value="karakter"]:checked) #kartu #emoji { background:#fff; box-shadow:0 6px 0 #ff9fcb; }
+  main:has(option[value="karakter"]:checked) #kartu.sultan { border-color:#ffd23f; }
+  @keyframes asap { from { opacity:0; transform:translateY(60px) scale(2); filter:blur(18px); } }
+  @keyframes balik { from { transform:rotateY(0); } to { transform:rotateY(360deg); } }
+  #ikon { font-size:4rem; animation:detak 1s ease-in-out infinite; }
+  #persen { line-height:1.3; }
+  .bar { height:18px; border-radius:20px; background:#ffffff22; overflow:hidden; }
+  #meter { height:100%; width:0; background:linear-gradient(90deg,#5ef2ff,#ff4f9a,#ffd23f); transition:width 1s; }
+  @keyframes detak { 50% { transform:scale(1.25); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dukun Kurang Sajen</h1>
+  <div class="dua">
+  <section>
+  <h2>Ramal nasib</h2>
+  <input id="nama" placeholder="Nama" maxlength="20">
+  <select id="mode">
+    <option value="khodam">Cek khodam</option>
+    <option value="tarot">Cek tarot</option>
+    <option value="karakter">Baca karakter</option>
+  </select>
+  <select id="level">
+    <option value="0">Level Receh: hasil singkat</option>
+    <option value="1">Level Juragan: + hoki &amp; saran</option>
+    <option value="2">Level Sultan: paket lengkap</option>
+  </select>
+  <button id="tombol">Ramal sekarang</button>
+
+  <div id="kartu" aria-live="polite">
+    <div id="emoji">🔮</div>
+    <div id="hasil">Siapa berikutnya?</div>
+    <p id="ket"></p>
+    <p id="bonus" style="white-space:pre-line"></p>
+  </div>
+  </section>
+  <section>
+    <h2>Cek kecocokan</h2>
+    <input id="nama1" placeholder="Nama pertama" maxlength="20">
+    <input id="nama2" placeholder="Nama kedua" maxlength="20">
+    <button id="cocok">Cek kecocokan</button>
+    <div id="kartu2" aria-live="polite">
+      <div id="ikon">💘</div>
+      <div id="persen">??%</div>
+      <div class="bar"><div id="meter"></div></div>
+      <p id="pasangan">Masukkan dua nama.</p>
+      <p id="alasanCocok" style="white-space:pre-line"></p>
+    </div>
+  </section>
+  </div>
+  <small>Cuma buat hiburan, bukan ramalan beneran.</small>
+</main>
+
+<script>
+// Format: [emoji, judul, keterangan]. Tambah sebanyak yang kamu mau.
+const data = {
+  khodam: {
+    absurd: [
+      ["🩴","Sandal Jepit Ber-S2","Lulusan luar negeri, tetap diinjak juga."],
+      ["🍚","Magicom Keramat","Hangatnya awet, apalagi kalau ngomongin mantan."],
+      ["🐔","Ayam Geprek Reinkarnasi","Sudah digeprek masih bisa ngasih nasihat."],
+      ["🛵","Motor Matic Sakti","Bensin satu garis, keyakinan penuh."],
+      ["🥒","Timun Mandraguna","Bisa menghilang dari piring lalapan."],
+      ["pocong+🏅","Pocong Atlet Lompat","Juara lompat karung tingkat alam gaib."],
+      ["jin+🍾","Jin Botol Kecap","Bisa mengabulkan satu permintaan: nambah kecap."],
+      ["tuyul+🧮","Tuyul Akuntan","Tidak mencuri, cuma mengaudit uang jajanmu."],
+      ["kunti+✂️","Kuntilanak Hair Stylist","Ketawanya keluar tiap lihat poni gagal."]],
+    serius: [
+      ["🦅","Elang Penjaga Mimpi","Pandanganmu jauh. Pelan tidak apa, asal terus terbang."],
+      ["🌳","Beringin Teduh","Orang merasa aman cerita ke kamu."],
+      ["🐘","Gajah Setia","Ingatanmu kuat dan kamu jaga janji."],
+      ["🕊️","Penjaga Hati","Kamu sering menguatkan orang lain. Kamu juga berhak didengar."],
+      ["🏮","Lentera Sabar","Masa sulit tidak selamanya. Kamu sudah bertahan sejauh ini."],
+      ["pocong+📚","Pocong Dosen Filsafat","Ikatan bisa dilepas kalau kamu berani mulai."],
+      ["kunti+🫖","Mbak Kunti Konselor","Ceritakan bebanmu, jangan dipendam sendirian."],
+      ["🐅","Macan Putih Penjaga","Tegas tapi melindungi. Kamu berani bela yang benar."],
+      ["🧙","Eyang Penjaga Ilmu","Kamu cepat paham kalau mau pelan-pelan."],
+      ["🐉","Naga Laut Selatan","Tenang di luar, kemauanmu besar sekali."]],
+    apes: [
+      ["🔌","Charger Goyang","Berfungsi, asal posisinya pas banget."],
+      ["🧦","Kaos Kaki Sebelah","Masih mencari pasangannya."],
+      ["🐌","Siput Buru-buru","Sudah ngebut, tetap telat."],
+      ["genderuwo+💡","Genderuwo Takut Gelap","Badannya besar, tidurnya minta lampu nyala."],
+      ["zombie+💤","Zombie Kurang Tidur","Jalan ada, nyawanya masih di kasur."],
+      ["💀","Tengkorak Diet Gagal","Niatnya kurus, godaannya gorengan."]]
+  },
+  tarot: {
+    absurd: [
+      ["🃏","The Fool: Si Nekat Imut","Langkah baru menunggumu. Cek dulu ada lubang atau tidak."],
+      ["🎡","Wheel of Fortune: Roda Gacha","Nasib berputar. Hari ini kamu dapat bonus kerupuk."],
+      ["🪄","The Magician: Sulap Tanggal Tua","Kamu bisa mengubah mi instan jadi pesta."]],
+    serius: [
+      ["🕊️","Temperance: Keseimbangan","Jangan memaksakan semuanya sekaligus. Istirahat juga bagian dari usaha."],
+      ["⚰️","Death: Babak Baru","Kartu ini soal perubahan. Lepaskan yang sudah selesai."],
+      ["🐌","The Snail: Siput Bermahkota","Jalanmu lambat, tapi rumahmu selalu kamu bawa."],
+      ["⭐","The Star: Sang Bintang","Harapan pulih pelan-pelan. Jangan berhenti sekarang."],
+      ["☀️","The Sun: Sang Matahari","Masa cerah: ada hal yang patut dirayakan."],
+      ["💪","Strength: Kekuatan","Sabarmu lebih kuat daripada marahmu."],
+      ["⚖️","Justice: Keadilan","Jujur pada diri sendiri, keputusanmu jadi jelas."]],
+    apes: [
+      ["🗼","The Tower: Menara Ambruk","Rencana berubah mendadak. Siapkan rencana cadangan."],
+      ["🌙","The Moon: Bulan Overthinking","Belum tentu seperti yang kamu bayangkan."],
+      ["🙃","The Hanged Man: Digantung","Jawaban yang kamu tunggu masih ditunda."]]
+  },
+  karakter: {
+    absurd: [
+      ["🦄","Unicorn Kesiangan","Unik dan bersinar, biasanya mulai jam sebelas."],
+      ["🐧","Penguin Sok Cool","Jalannya lucu, gayanya tetap percaya diri."],
+      ["🍄","Jamur Introvert Ceria","Diam di pojok, di grup chat paling rame."]],
+    serius: [
+      ["🌷","Si Kuat yang Lembut","Kamu terlihat baik-baik saja, tapi tidak harus selalu begitu."],
+      ["🧭","Si Pencari Arah","Belum tahu mau ke mana itu wajar. Mulai dari satu langkah kecil."],
+      ["🐙","Si Gurita Multitugas","Tanganmu banyak, pilih satu dulu biar selesai."],
+      ["🌻","Si Bunga Matahari","Kehadiranmu bikin suasana hangat."],
+      ["🌊","Si Laut Tenang","Kamu dalam, sabar, dan pandai menjaga rahasia."],
+      ["🌟","Si Penggerak","Kalau yang lain bingung, kamu mulai duluan."]],
+    apes: [
+      ["🥔","Si Kentang Sofa","Potensimu besar, sedang direbahkan."],
+      ["🐹","Si Hamster Panik","Sibuk berputar, tugasnya masih di situ."],
+      ["📵","Si Hilang Sinyal","Diajak bicara, pikirannya lagi di tempat lain."]]
+  }
+};
+const saran = {
+  khodam: ["Sajennya cukup es teh manis.", "Jangan siulan malam-malam, khodamnya minder.", "Nyalakan lampu, demi khodammu.", "Ajak khodammu tidur lebih awal."],
+  tarot: ["Tulis satu hal yang mau kamu selesaikan.", "Tunda keputusan besar sampai sudah makan.", "Tanya langsung, jangan cuma menebak.", "Coba satu hal baru minggu ini."],
+  karakter: ["Pertahankan lucunya, kurangi begadangnya.", "Balas chat teman yang kamu diamkan.", "Kasih dirimu jeda tanpa rasa bersalah.", "Puji dirimu sekali hari ini."]
+};
+const pesan = {
+  khodam: ["Penjaga terbaikmu tetap doa dan akal sehat.", "Berani itu boleh sambil deg-degan.", "Kamu tidak sendirian, temanmu ada."],
+  tarot: ["Kartu cuma cerita, pilihannya tetap di tanganmu.", "Akhir satu bab bisa jadi awal yang baru.", "Pelan juga tetap maju."],
+  karakter: ["Kamu tidak perlu jadi orang lain untuk disukai.", "Anehmu itu bagian dari pesonamu.", "Progres kecil tetap progres."]
+};
+const statistik = {
+  khodam: ["Kesaktian","Daya tembus tembok","Takut sama emak"],
+  tarot: ["Hoki","Kejelasan masa depan","Kadar overthinking"],
+  karakter: ["Pesona","Kelucuan","Kemageran"]
+};
+// [batas bawah persen, emoji, julukan, keterangan, saran, pesan]
+const cocokan = [
+  [85,"💞","Sepasang Sendal Surga","Diam bareng pun nggak canggung.","Traktir es krim buat merayakan.","Jaga baik-baik, yang begini jarang."],
+  [85,"👯","Kembar Beda Pabrik","Otaknya nyambung sebelum mulutnya ngomong.","Bikin satu rencana seru bareng.","Kompak bukan berarti harus selalu sama."],
+  [65,"🍜","Mie dan Telur","Sendiri enak, berdua lebih lengkap.","Makan bareng, gantian yang bayar.","Saling dengar bikin makin klop."],
+  [65,"🐱","Kucing dan Kardus","Aneh, tapi nyaman banget.","Kirim satu meme hari ini.","Hubungan baik dirawat pelan-pelan."],
+  [40,"📶","WiFi Tetangga","Kadang nyambung, kadang putus.","Ngobrol langsung, jangan cuma nebak.","Beda pendapat itu wajar."],
+  [40,"🧲","Magnet Kebalik","Sering debat, tetap dicari.","Sepakati satu hal dulu: mau makan apa.","Perbedaan bisa saling melengkapi."]
+];
+const $ = id => document.getElementById(id);
+const angka = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+// Pilih acak, tapi tidak mengulang hasil yang barusan keluar
+const terakhir = new Map();
+const acak = arr => {
+  let x;
+  do { x = arr[Math.floor(Math.random() * arr.length)]; }
+  while (!peluang.includes(arr) && arr.length > 1 && x === terakhir.get(arr));
+  terakhir.set(arr, x);
+  return x;
+};
+
+// Peluang jenis hasil tiap level (yang ditulis dobel lebih sering keluar)
+const peluang = [["apes","apes","absurd"], ["apes","absurd","serius"], ["absurd","serius"]];
+
+function hujan() {
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement("span");
+    s.className = "hujan";
+    s.textContent = acak(["👑","✨","💎","🌟","🎉"]);
+    s.style.left = angka(0, 95) + "vw";
+    s.style.animationDelay = Math.random() + "s";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4000);
+  }
+}
+
+let audio;
+function siapkanSuara() {
+  audio = audio || new AudioContext();
+  audio.resume();
+}
+function bunyi(nada) {
+  if (!audio) return;
+  nada.forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    const t = audio.currentTime + i * 0.15;
+    o.type = "triangle";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.3, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    o.connect(g);
+    g.connect(audio.destination);
+    o.start(t);
+    o.stop(t + 0.4);
+  });
+}
+
+// Hantu kartun buatan sendiri (SVG)
+const mata = '<circle cx="40" cy="46" r="6"/><circle cx="60" cy="46" r="6"/><circle cx="42" cy="44" r="2" fill="#fff"/><circle cx="62" cy="44" r="2" fill="#fff"/><path d="M42 58q8 8 16 0" fill="none" stroke="#222" stroke-width="3"/>';
+const badan = (d, warna) => `<path d="${d}" fill="${warna}" stroke="#222" stroke-width="2"/>`;
+const kartun = {
+  pocong: badan("M42 10l8 8 8-8-3 12q22 12 17 38l-10 28 6 10H32l6-10-10-28q-5-26 17-38z","#fff") + mata,
+  kunti: badan("M50 8C15 8 24 60 14 92h72C76 60 85 8 50 8z","#1d1430") + badan("M50 22c-24 0-22 30-18 42l-8 30h52l-8-30c4-12 6-42-18-42z","#f4f8ff") + mata,
+  jin: badan("M50 14c30 0 34 34 20 46-14 10-8 26-28 34 8-14-8-20-14-32-12-18-4-48 22-48z","#6fd3ff") + badan("M44 15q6-18 14 0z","#ffd23f") + mata,
+  tuyul: badan("M50 12c42 0 32 50 14 56l8 26H28l8-26C18 62 8 12 50 12z","#bfe8a0") + mata,
+  genderuwo: badan("M22 26L18 6l20 12q12-5 24 0L82 6l-4 20q18 28 6 66H16Q4 54 22 26z","#8a5a44") + mata,
+  zombie: badan("M50 12c38 0 36 60 20 66l4 16H26l4-16C14 72 12 12 50 12z","#a8d46f") + mata
+};
+function gambar(kode) {
+  const [bentuk, properti] = kode.split("+");
+  if (!kartun[bentuk]) { $("emoji").textContent = bentuk; return; }
+  $("emoji").innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%" fill="#222">${kartun[bentuk]}<text x="66" y="92" font-size="28">${properti || ""}</text></svg>`;
+}
+
+function ramal() {
+  siapkanSuara();
+  const nama = $("nama").value.trim();
+  if (!nama) { $("nama").focus(); return; }
+  const level = Number($("level").value);
+  const mode = data[$("mode").value];
+  $("tombol").disabled = true;
+  $("kartu").className = "kocok";
+  $("hasil").textContent = "Menerawang...";
+  $("bonus").textContent = "";
+  $("ket").textContent = "Lagi nerawang " + nama + "...";
+  const kocok = setInterval(() => gambar(acak({khodam:["pocong","kunti","jin","tuyul","genderuwo"],tarot:["🃏","🌙","⭐","☀️"],karakter:["🦄","🐧","🌻","🥔"]}[$("mode").value])), 100);
+
+  setTimeout(() => {
+    clearInterval(kocok);
+    $("kartu").className = "muncul";
+    const [e, judul, ket] = acak(mode[acak(peluang[level])]);
+    gambar(e);
+    $("hasil").textContent = judul;
+    $("ket").textContent = nama + ": " + ket;
+    let bonus = "";
+    if (level >= 1) bonus += "Angka hoki: " + angka(1, 99) + "\nSaran dukun: " + acak(saran[$("mode").value]);
+    if (level === 2) {
+      statistik[$("mode").value].forEach(s => bonus += "\n" + s + ": " + angka(50, 100) + "%");
+      bonus += "\n\nPesan serius: " + acak(pesan[$("mode").value]);
+      $("kartu").className = "muncul sultan";
+      hujan();
+    }
+    $("bonus").textContent = bonus;
+    bunyi(level === 2 ? [523,659,784,1047,784,1047] : [392,523,659]);
+    $("tombol").disabled = false;
+    $("nama").value = "";
+  }, 2000);
+}
+
+// Ganti tampilan awal sesuai menu
+function awal() {
+  setTimeout(() => { if ($("mode").value === "khodam" && !$("kartu").className) gambar("pocong+🕯️"); });
+  if ($("tombol").disabled) return;
+  const m = $("mode").value;
+  $("kartu").className = "";
+  $("emoji").textContent = {khodam:"🕯️",tarot:"🌙",karakter:"🦄"}[m];
+  $("hasil").textContent = {khodam:"Siapa penunggumu?",tarot:"Pilih kartumu",karakter:"Kamu tipe apa?"}[m];
+  $("ket").textContent = $("bonus").textContent = "";
+}
+$("mode").onchange = awal;
+awal();
+
+$("tombol").onclick = ramal;
+$("nama").onkeydown = e => { if (e.key === "Enter" && !$("tombol").disabled) ramal(); };
+
+$("cocok").onclick = () => {
+  const a = $("nama1").value.trim(), b = $("nama2").value.trim();
+  if (!a || !b) return;
+  siapkanSuara();
+  $("cocok").disabled = true;
+  $("kartu2").className = "kocok";
+  $("persen").textContent = "...";
+  $("pasangan").textContent = a + " & " + b;
+  $("alasanCocok").textContent = "";
+  $("meter").style.width = "0";
+  $("ikon").textContent = "💓";
+  setTimeout(() => {
+    const n = angka(40, 100);
+    const batas = n >= 85 ? 85 : n >= 65 ? 65 : 40;
+    const [, e, julukan, ket, saranC, pesanC] = acak(cocokan.filter(c => c[0] === batas));
+    $("persen").textContent = n + "%";
+    $("ikon").textContent = e;
+    $("meter").style.width = n + "%";
+    $("alasanCocok").textContent = julukan + "\n" + ket + "\n\nSaran: " + saranC + "\nPesan: " + pesanC;
+    $("kartu2").className = "muncul";
+    $("cocok").disabled = false;
+    bunyi([440,554,659]);
+  }, 2000);
+};
+</script>
+</body>
+</html>
